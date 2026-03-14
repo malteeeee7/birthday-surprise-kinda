@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday gift for my angel</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0d0208; 
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden; 
+            transition: background-color 1s ease; 
+        }
+
+        #terminal-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        #terminal {
+            background-color: #000;
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #00ff41;
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+            color: #00ff41;
+            font-size: 1.1rem;
+        }
+
+        .so-quote {
+            color: #f48024;
+            border-left: 3px solid #f48024;
+            padding-left: 10px;
+            margin: 15px 0;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: #00ff41;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+        #pw-input {
+            background: none;
+            border: none;
+            color: #ff6b6b; 
+            outline: none;
+            font-size: 1.2rem;
+            width: 80%;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #cute-container {
+            display: none; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1.bday-title {
+            color: white;
+            font-size: 3rem;
+            text-shadow: 0 0 10px #ff1493, 0 0 20px #ff1493;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        #video-wrapper {
+            border: 10px solid white;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            background: white;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            animation: flyHearts 4s linear forwards;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        @keyframes flyHearts {
+            0% { transform: translateY(110vh) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="terminal-container">
+        <div id="terminal">
+            <p>> BOOTING_BIRTHDAY_PROTOCOL...</p>
+            <p>> DETECTING_LOCATION... BANGKOK, THAILAND</p>
+            <p>> LOADING_SWEET_VIDEO... <span style="color:red;">[ERROR: Unauthorized]</span></p>
+            
+            <p style="margin-top: 20px;">> System message: I was stuck on this error, so I checked Stack Overflow. This is what the top answer said:</p>
+            
+            <div class="so-quote">
+                <strong>StackOverflow Question #781203:</strong> "Unauthorized Error when deploying love to girlfriend."<br><br>
+                <strong>Top Answer (143 votes):</strong> "This error occurs when the 'MissingHugsException' is triggered. To patch it, you must enter the <code>secret_birthday_key</code>. The key is often encoded in a base64 code that only your boyfriend knows about. Ask him for the code and decode it to get the <code>secret_birthday_key</code> and enter it in the given terminal."
+            </div>
+
+            <p style="margin-top: 20px;">> Please enter the key to deploy the fix:</p>
+            <p>> <input type="text" id="pw-input" autofocus><span class="cursor"></span></p>
+        </div>
+    </div>
+
+    <div id="cute-container">
+        <h1 class="bday-title">Happy Birthday, My Loveeee:) ❤️</h1>
+        <div id="video-wrapper">
+            <iframe width="560" height="315" src="https://youtube.com/embed/Gqf8pSG4yR4?autoplay=1" title="Birthday Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p style="color: white; font-size: 1.5rem; margin-top: 20px; font-weight: bold;">You are my favorite little bug fix 😘😘😘❤️❤️❤️</p>
+    </div>
+
+    <script>
+        const input = document.getElementById('pw-input');
+        const terminalContainer = document.getElementById('terminal-container');
+        const cuteContainer = document.getElementById('cute-container');
+
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                const val = input.value.toLowerCase().trim();
+                
+                if (val === 'Happy birthday my angel. I wish you all the best.' || '170125') { 
+                    unlockCuteMode();
+                } else {
+                    alert("System Error: Invalid Key. Stack Overflow says try again!");
+                    input.value = '';
+                }
+            }
+        });
+
+        function unlockCuteMode() {
+            terminalContainer.style.opacity = '0';
+            setTimeout(() => {
+                terminalContainer.style.display = 'none';
+                
+                cuteContainer.style.display = 'flex';
+                
+                document.body.style.backgroundColor = '#ff4d94'; 
+
+                startHeartRain();
+            }, 1000);
+        }
+
+
+        function startHeartRain() {
+
+            for(let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const heartTypes = ['❤️', '💖', '🐶', '🐕', '🏸', '🏊‍♀️', '🥟', '🍜', '🍣', '🍦', '☁️'];
+            heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's'; 
+            heart.style.fontSize = (Math.random() * 40 + 40) + 'px'; 
+
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
